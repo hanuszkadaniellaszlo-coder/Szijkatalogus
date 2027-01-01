@@ -1,0 +1,1231 @@
+<!DOCTYPE html>
+<html lang="hu" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hosszbordás Szíj Nyomvonal Katalógus</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        canvas: '#0f172a',
+                        surface: '#1e293b',
+                        surfacehover: '#263449',
+                        steel: '#38bdf8',
+                        amberacc: '#f59e0b',
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #0f172a;
+            background-image: 
+                radial-gradient(circle at 12% 8%, rgba(56, 189, 248, 0.08) 0%, transparent 40%),
+                radial-gradient(circle at 88% 92%, rgba(245, 158, 11, 0.06) 0%, transparent 40%),
+                linear-gradient(to right, rgba(148, 163, 184, 0.03) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.03) 1px, transparent 1px);
+            background-size: 100% 100%, 100% 100%, 36px 36px, 36px 36px;
+            color: #f1f5f9;
+        }
+
+        /* Egyedi görgetősáv */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Modal megjelenés animáció */
+        @keyframes modalPop {
+            from { opacity: 0; transform: scale(0.96) translateY(12px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+        .animate-modal {
+            animation: modalPop 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        }
+
+        /* Szíj ábra SVG rács háttér */
+        .blueprint-bg {
+            background-color: #0b1120;
+            background-image:
+                linear-gradient(to right, rgba(56, 189, 248, 0.06) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(56, 189, 248, 0.06) 1px, transparent 1px);
+            background-size: 18px 18px;
+        }
+
+        /* Kártya hover effekt */
+        .belt-card {
+            transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.22s ease, box-shadow 0.22s ease;
+        }
+        .belt-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 28px -10px rgba(56, 189, 248, 0.2);
+        }
+
+        /* Zoom konténer */
+        .zoom-stage {
+            transition: transform 0.2s ease-out;
+            transform-origin: center center;
+        }
+
+        /* Nyomtatási stílus: csak a részletes modal tartalma jelenjen meg szépen */
+        @media print {
+            body * { visibility: hidden; }
+            #printArea, #printArea * { visibility: visible; }
+            #printArea {
+                position: fixed;
+                left: 0;
+                top: 0;
+                width: 100%;
+                background: #ffffff !important;
+                color: #0f172a !important;
+                padding: 24px !important;
+                border: none !important;
+                box-shadow: none !important;
+            }
+            .no-print { display: none !important; }
+            .blueprint-bg {
+                background: #f8fafc !important;
+                border: 1px solid #cbd5e1 !important;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-steel/30 selection:text-steel">
+
+    <!-- Fejléc -->
+    <header class="sticky top-0 z-30 border-b border-slate-800/90 bg-canvas/85 backdrop-blur-xl no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+            <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+                
+                <!-- Logó és cím -->
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-xl bg-gradient-to-br from-steel/20 to-surface border border-steel/40 flex items-center justify-center shrink-0 shadow-lg shadow-steel/10">
+                        <svg viewBox="0 0 36 36" class="w-7 h-7" fill="none">
+                            <circle cx="11" cy="24" r="6" stroke="#f59e0b" stroke-width="2.5"/>
+                            <circle cx="26" cy="12" r="4.5" stroke="#38bdf8" stroke-width="2.5"/>
+                            <circle cx="23" cy="25" r="3" stroke="#94a3b8" stroke-width="2"/>
+                            <path d="M6.5 20L22.5 8.8M15 28.5L23.5 28M30.2 13.5L26 25" stroke="#e2e8f0" stroke-width="1.8" stroke-linecap="round"/>
+                        </svg>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h1 class="text-lg sm:text-xl lg:text-2xl font-extrabold tracking-tight text-white">
+                                Hosszbordás Szíj Nyomvonal Katalógus
+                            </h1>
+                            <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold uppercase tracking-wider bg-steel/10 text-steel border border-steel/30">
+                                PK-DIAGRAM
+                            </span>
+                        </div>
+                        <p class="text-xs sm:text-sm text-slate-400">
+                            Szíjfelfűzési rajzok, görgőkiosztások és csereútmutatók motorkód szerint
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Kereső és műveletgombok -->
+                <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full lg:w-auto">
+                    <div class="relative flex-1 lg:w-72 xl:w-80 group">
+                        <i data-lucide="search" class="w-4 h-4 text-slate-400 group-focus-within:text-steel absolute left-3.5 top-1/2 -translate-y-1/2 transition-colors"></i>
+                        <input 
+                            type="text" 
+                            id="searchInput"
+                            placeholder="Márka, modell, motorkód, 6PK1660..."
+                            class="w-full pl-10 pr-8 py-2.5 rounded-xl bg-surface border border-slate-700/80 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-steel focus:ring-2 focus:ring-steel/20 transition-all"
+                        >
+                        <button id="clearSearchBtn" class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-lg text-slate-500 hover:text-white hover:bg-slate-700 transition-colors" title="Törlés">
+                            <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                        </button>
+                    </div>
+
+                    <div class="flex items-center gap-2">
+                        <button 
+                            id="favoritesFilterBtn"
+                            class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-3.5 py-2.5 rounded-xl bg-surface border border-slate-700/80 text-slate-300 hover:border-amberacc/60 hover:text-amberacc text-sm font-medium transition-all"
+                            title="Mentett kedvencek mutatása"
+                        >
+                            <i data-lucide="bookmark" id="favFilterIcon" class="w-4 h-4"></i>
+                            <span class="hidden xl:inline">Kedvencek</span>
+                            <span id="favCountBadge" class="inline-flex items-center justify-center min-w-[20px] h-5 px-1.5 rounded-md text-xs font-mono font-bold bg-slate-800 text-slate-300">0</span>
+                        </button>
+
+                        <button 
+                            id="openAddModalBtn"
+                            class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-amberacc hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg shadow-amberacc/20 transition-all shrink-0"
+                        >
+                            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+                            <span>Új szíjrajz hozzáadása</span>
+                        </button>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </header>
+
+    <!-- Fő tartalom -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8 no-print">
+
+        <!-- Egymásra épülő szűrősáv -->
+        <section class="mb-7 p-4 sm:p-5 rounded-2xl bg-surface/80 border border-slate-700/70 backdrop-blur-md">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5 items-end">
+                <div>
+                    <label for="brandSelect" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Márka</label>
+                    <select id="brandSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-steel focus:ring-2 focus:ring-steel/20">
+                        <option value="">Összes márka</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="modelSelect" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Modell</label>
+                    <select id="modelSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-steel focus:ring-2 focus:ring-steel/20">
+                        <option value="">Összes modell</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label for="engineSelect" class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Motorkód / Típus</label>
+                    <select id="engineSelect" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-slate-100 focus:outline-none focus:border-steel focus:ring-2 focus:ring-steel/20">
+                        <option value="">Összes motorkód</option>
+                    </select>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button 
+                        id="resetFiltersBtn"
+                        class="w-full flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 border border-slate-600/60 text-slate-200 text-sm font-medium transition-colors"
+                    >
+                        <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+                        Szűrők törlése
+                    </button>
+                </div>
+            </div>
+
+            <!-- Találati sáv és jelmagyarázat -->
+            <div class="mt-4 pt-3.5 border-t border-slate-700/60 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+                <div class="flex flex-wrap items-center gap-x-4 gap-y-1.5 text-slate-400">
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-amberacc"></span> Főtengely (CRANK)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span> Feszítőgörgő (T)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-steel"></span> Segédberendezés (ALT/AC/WP/PS)</span>
+                    <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-slate-400"></span> Vezetőgörgő (I)</span>
+                </div>
+                <div class="font-mono text-slate-300 bg-canvas/80 px-3 py-1 rounded-lg border border-slate-800 self-start sm:self-auto">
+                    Találatok: <strong id="resultCount" class="text-steel">8</strong> db ábra
+                </div>
+            </div>
+        </section>
+
+        <!-- Katalógus rács -->
+        <section id="catalogGrid" class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-5">
+            <!-- Dinamikusan generált kártyák -->
+        </section>
+
+        <!-- Üres állapot -->
+        <div id="emptyState" class="hidden flex-col items-center justify-center py-20 px-4 text-center rounded-2xl border border-dashed border-slate-700 bg-surface/40">
+            <div class="w-16 h-16 rounded-2xl bg-slate-800 flex items-center justify-center text-slate-400 mb-4">
+                <i data-lucide="search-x" class="w-8 h-8"></i>
+            </div>
+            <h3 class="text-lg font-bold text-white">Nincs találat a megadott szűrőkre</h3>
+            <p class="text-sm text-slate-400 mt-1 max-w-md">
+                Módosítsd a keresőkifejezést vagy állítsd alaphelyzetbe a szűrőket. Ha egy ritkább motorkódot keresel, saját ábrát is feltölthetsz.
+            </p>
+            <button id="emptyResetBtn" class="mt-5 px-5 py-2.5 rounded-xl bg-steel hover:bg-sky-400 text-slate-950 font-semibold text-sm transition-colors">
+                Szűrők alaphelyzetbe állítása
+            </button>
+        </div>
+
+    </main>
+
+    <!-- Lábléc -->
+    <footer class="border-t border-slate-800/80 bg-canvas/90 mt-10 no-print">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+            <span>Hosszbordás Szíj Nyomvonal Katalógus &copy; 2027 – Műhely referencia adatbázis</span>
+            <span class="font-mono">Felszerelés előtt ellenőrizd a gyári szíjméretet és feszítőállapotot.</span>
+        </div>
+    </footer>
+
+    <!-- Részletes ábra Modal -->
+    <div id="detailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6">
+        <div id="detailBackdrop" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md no-print"></div>
+        
+        <div id="printArea" class="relative z-10 w-full max-w-4xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface border border-slate-700 shadow-2xl animate-modal">
+            
+            <!-- Modal fejléc -->
+            <div class="sticky top-0 z-20 flex items-start justify-between gap-4 p-5 bg-surface/95 backdrop-blur-md border-b border-slate-700/80">
+                <div>
+                    <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                        <span id="modalBrandBadge" class="px-2.5 py-0.5 rounded-md text-xs font-semibold bg-steel/15 text-steel border border-steel/30"></span>
+                        <span id="modalBeltBadge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-bold bg-amberacc/15 text-amberacc border border-amberacc/40"></span>
+                        <span id="modalCustomBadge" class="hidden px-2.5 py-0.5 rounded-md text-xs font-semibold bg-emerald-500/15 text-emerald-400 border border-emerald-500/30">Saját ábra</span>
+                    </div>
+                    <h2 id="modalTitle" class="text-xl sm:text-2xl font-extrabold text-white"></h2>
+                    <p id="modalEngine" class="text-sm font-mono text-slate-400 mt-0.5"></p>
+                </div>
+
+                <div class="flex items-center gap-2 no-print">
+                    <button id="modalPrintBtn" class="p-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-600/60 transition-colors" title="Ábra nyomtatása">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                    </button>
+                    <button id="closeDetailBtn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors" title="Bezárás">
+                        <i data-lucide="x" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Modal törzs -->
+            <div class="p-5 sm:p-6 space-y-6">
+                
+                <!-- Nagy interaktív/nagyítható SVG vagy feltöltött kép -->
+                <div class="rounded-2xl border border-slate-700/80 overflow-hidden blueprint-bg">
+                    <div class="flex items-center justify-between px-4 py-2.5 bg-canvas/80 border-b border-slate-700/70 no-print">
+                        <span class="text-xs font-mono text-slate-400 flex items-center gap-1.5">
+                            <i data-lucide="route" class="w-3.5 h-3.5 text-steel"></i>
+                            Szíj nyomvonal séma
+                        </span>
+                        <div class="flex items-center gap-1.5">
+                            <button id="zoomOutBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Kicsinyítés">
+                                <i data-lucide="zoom-out" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <span id="zoomLevelText" class="text-xs font-mono text-slate-300 w-11 text-center">100%</span>
+                            <button id="zoomInBtn" class="p-1.5 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300" title="Nagyítás">
+                                <i data-lucide="zoom-in" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <button id="zoomResetBtn" class="px-2 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-[11px] font-mono text-slate-300" title="Visszaállítás">
+                                1:1
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="overflow-auto p-4 sm:p-6 flex items-center justify-center min-h-[260px] max-h-[420px]">
+                        <div id="modalDiagramStage" class="zoom-stage w-full flex items-center justify-center">
+                            <!-- SVG vagy Base64 img -->
+                        </div>
+                    </div>
+
+                    <!-- Színkódolt jelmagyarázat -->
+                    <div class="px-4 py-2.5 bg-canvas/70 border-t border-slate-700/70 flex flex-wrap items-center gap-x-5 gap-y-1.5 text-xs text-slate-300">
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-amberacc"></span> Főtengely (CRANK)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-rose-500"></span> Feszítőgörgő (T)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-steel"></span> Segédberendezések (ALT / AC / WP / PS)</span>
+                        <span class="inline-flex items-center gap-1.5"><span class="w-3 h-3 rounded-full bg-slate-400"></span> Vezetőgörgő (I)</span>
+                    </div>
+                </div>
+
+                <!-- Műszaki adatok -->
+                <div>
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-steel font-semibold mb-3 flex items-center gap-1.5">
+                        <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i> Műszaki paraméterek
+                    </h3>
+                    <div id="modalSpecsGrid" class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                        <!-- Dinamikus adatok -->
+                    </div>
+                </div>
+
+                <!-- Felszerelési sorrend -->
+                <div>
+                    <h3 class="text-xs font-mono uppercase tracking-wider text-amberacc font-semibold mb-3 flex items-center gap-1.5">
+                        <i data-lucide="list-ordered" class="w-3.5 h-3.5"></i> Felszerelési sorrend
+                    </h3>
+                    <ol id="modalStepsList" class="space-y-2.5">
+                        <!-- Dinamikus lépések -->
+                    </ol>
+                </div>
+
+            </div>
+
+            <!-- Modal lábléc -->
+            <div class="sticky bottom-0 flex flex-col sm:flex-row items-center justify-between gap-3 p-4 sm:px-6 bg-canvas/95 border-t border-slate-700/80 no-print">
+                <button id="modalDeleteCustomBtn" class="hidden w-full sm:w-auto flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-rose-500/15 hover:bg-rose-500/25 border border-rose-500/40 text-rose-400 text-sm font-semibold transition-colors">
+                    <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    Saját ábra törlése
+                </button>
+                <div class="flex items-center gap-2.5 w-full sm:w-auto ml-auto">
+                    <button id="modalFavBtn" class="flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm border transition-all">
+                        <i data-lucide="bookmark" class="w-4 h-4"></i>
+                        <span id="modalFavText">Mentés</span>
+                    </button>
+                    <button id="modalPrintFooterBtn" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm flex items-center gap-1.5 transition-colors">
+                        <i data-lucide="printer" class="w-4 h-4"></i>
+                        <span class="hidden sm:inline">Nyomtatás</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Új szíjrajz hozzáadása Modal -->
+    <div id="addModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 no-print">
+        <div id="addBackdrop" class="fixed inset-0 bg-slate-950/85 backdrop-blur-md"></div>
+
+        <form id="addBeltForm" class="relative z-10 w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-2xl bg-surface border border-slate-700 shadow-2xl animate-modal">
+            <div class="sticky top-0 z-20 flex items-center justify-between p-5 bg-surface/95 backdrop-blur-md border-b border-slate-700/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-xl bg-amberacc/15 border border-amberacc/40 flex items-center justify-center text-amberacc">
+                        <i data-lucide="plus-circle" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h2 class="text-lg sm:text-xl font-bold text-white">Új szíjrajz hozzáadása</h2>
+                        <p class="text-xs text-slate-400">A feltöltött ábra a böngészőben (localStorage) mentésre kerül.</p>
+                    </div>
+                </div>
+                <button type="button" id="closeAddBtn" class="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-slate-800 transition-colors">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div class="p-5 sm:p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Márka *</label>
+                        <input type="text" id="newBrand" required placeholder="pl. Audi" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Modell *</label>
+                        <input type="text" id="newModel" required placeholder="pl. A4 B7" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Motorkód / Típus *</label>
+                        <input type="text" id="newEngine" required placeholder="pl. 2.0 TDI (BLB)" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Szíjkód / Méret *</label>
+                        <input type="text" id="newBeltCode" required placeholder="pl. 6PK1200" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm font-mono text-amberacc focus:outline-none focus:border-steel">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Feszítő típusa</label>
+                        <input type="text" id="newTensioner" placeholder="pl. Rugós automata" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Szerszámigény</label>
+                        <input type="text" id="newTools" placeholder="pl. 16-os villáskulcs" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Megjegyzések / Felszerelési lépések (soronként 1 lépés)</label>
+                    <textarea id="newSteps" rows="3" placeholder="1. Engedd ki a feszítőt...&#10;2. Fűzd fel a szíjat a főtengelyről indulva..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-700 text-sm text-white focus:outline-none focus:border-steel"></textarea>
+                </div>
+
+                <div>
+                    <label class="block text-xs font-mono uppercase tracking-wider text-slate-400 mb-1.5">Szíjrajz kép feltöltése (PNG, JPG, SVG)</label>
+                    <label class="flex flex-col items-center justify-center w-full p-5 rounded-xl border-2 border-dashed border-slate-600 hover:border-steel bg-canvas/70 cursor-pointer transition-colors">
+                        <i data-lucide="upload-cloud" class="w-8 h-8 text-steel mb-2"></i>
+                        <span id="uploadFileName" class="text-sm text-slate-300 font-medium">Kattints a kép kiválasztásához</span>
+                        <span class="text-xs text-slate-500 mt-0.5">Max. 2 MB ajánlott a böngészőtárhely miatt</span>
+                        <input type="file" id="newImageFile" accept="image/*" class="hidden">
+                    </label>
+                    <div id="imagePreviewWrap" class="hidden mt-3 p-2 rounded-xl bg-canvas border border-slate-700 flex items-center justify-center">
+                        <img id="imagePreview" src="" alt="Előnézet" class="max-h-40 rounded-lg object-contain">
+                    </div>
+                </div>
+            </div>
+
+            <div class="sticky bottom-0 flex items-center justify-end gap-3 p-4 sm:px-6 bg-canvas/95 border-t border-slate-700/80">
+                <button type="button" id="cancelAddBtn" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 font-semibold text-sm transition-colors">
+                    Mégse
+                </button>
+                <button type="submit" class="px-5 py-2.5 rounded-xl bg-amberacc hover:bg-amber-400 text-slate-950 font-semibold text-sm shadow-lg shadow-amberacc/20 transition-colors">
+                    Mentés a katalógusba
+                </button>
+            </div>
+        </form>
+    </div>
+
+    <!-- Toast értesítés -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-xl bg-surface border border-steel/40 text-sm text-white shadow-2xl no-print">
+        <i data-lucide="check-circle-2" class="w-4 h-4 text-steel"></i>
+        <span id="toastText">Sikeres művelet</span>
+    </div>
+
+    <script>
+        // --- INLINE SVG ÁBRA GENERÁTOR ---
+        // Minden autótípus egyedi görgőkiosztással és iránynyilakkal rendelkezik
+        function generateBeltSVG(config, isLarge = false) {
+            const { pulleys, path, arrows = [] } = config;
+            const vb = '0 0 320 200';
+            const cls = isLarge ? 'w-full max-w-[680px] h-auto' : 'w-full h-40';
+
+            const colorMap = {
+                crank: { stroke: '#f59e0b', fill: 'rgba(245, 158, 11, 0.16)', text: '#fbbf24' },
+                tensioner: { stroke: '#f43f5e', fill: 'rgba(244, 63, 94, 0.16)', text: '#fb7185' },
+                idler: { stroke: '#94a3b8', fill: 'rgba(148, 163, 184, 0.16)', text: '#cbd5e1' },
+                acc: { stroke: '#38bdf8', fill: 'rgba(56, 189, 248, 0.14)', text: '#7dd3fc' },
+            };
+
+            const pulleyMarkup = pulleys.map(p => {
+                const c = colorMap[p.type] || colorMap.acc;
+                const r = p.r;
+                const fontSize = r < 14 ? 7.5 : 8.5;
+                return `
+                    <g>
+                        <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${c.fill}" stroke="${c.stroke}" stroke-width="2.5"/>
+                        <circle cx="${p.x}" cy="${p.y}" r="${Math.max(2.5, r * 0.22)}" fill="${c.stroke}" opacity="0.85"/>
+                        <text x="${p.x}" y="${p.y - r - 5}" text-anchor="middle" fill="${c.text}" font-family="JetBrains Mono, monospace" font-size="${fontSize}" font-weight="700">${p.label}</text>
+                    </g>
+                `;
+            }).join('');
+
+            const arrowMarkup = arrows.map(a => `
+                <polygon points="0,-3.5 6.5,0 0,3.5" fill="#f59e0b" transform="translate(${a.x}, ${a.y}) rotate(${a.angle})"/>
+            `).join('');
+
+            return `
+                <svg viewBox="${vb}" class="${cls}" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Hosszbordás szíj nyomvonala -->
+                    <path d="${path}" fill="none" stroke="#0b1120" stroke-width="6.5" stroke-linejoin="round" stroke-linecap="round"/>
+                    <path d="${path}" fill="none" stroke="#e2e8f0" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round" stroke-dasharray="1 0"/>
+                    <!-- Görgők -->
+                    ${pulleyMarkup}
+                    <!-- Forgásirány nyilak -->
+                    ${arrowMarkup}
+                </svg>
+            `;
+        }
+
+        // --- BEÉPÍTETT 8 NÉPSZERŰ AUTÓTÍPUS ADATBÁZISA ---
+        const DEFAULT_BELTS = [
+            {
+                id: 'vw-golf4-alh',
+                brand: 'Volkswagen',
+                model: 'Golf IV / Bora',
+                engine: '1.9 TDI (ALH / AGR)',
+                beltCode: '6PK1660',
+                tensionerType: 'Rugós automata feszítő',
+                interval: '90 000 km / 5 év',
+                tools: '16-os villáskulcs',
+                steps: [
+                    'Állítsd le a motort, kapcsold ki a gyújtást, és várd meg, míg a motortér kihűl.',
+                    'A 16-os villáskulcsot helyezd a rugós feszítőgörgő (T) karjának kiöntésére.',
+                    'Az óramutató járásával megegyező irányban feszítsd el a görgőt, és vedd le a régi szíjat.',
+                    'Fűzd fel az új 6PK1660 szíjat: Főtengely (CRANK) → Klíma (AC) → Generátor (ALT) → Szervó (PS).',
+                    'Utoljára vezesd fel a sima hátoldalát a feszítőgörgőre (T), majd lassan engedd vissza a feszítőt.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 95, y: 155, r: 21, label: 'CRANK', type: 'crank' },
+                        { x: 225, y: 150, r: 17, label: 'AC', type: 'acc' },
+                        { x: 240, y: 55, r: 15, label: 'ALT', type: 'acc' },
+                        { x: 155, y: 48, r: 14, label: 'PS', type: 'acc' },
+                        { x: 155, y: 108, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 75,148 L 143,40 L 245,40 L 241,158 L 95,177 Q 76,174 75,148 Z M 155,96',
+                    arrows: [
+                        { x: 195, y: 40, angle: 0 },
+                        { x: 243, y: 100, angle: 92 },
+                        { x: 165, y: 169, angle: 177 },
+                    ]
+                }
+            },
+            {
+                id: 'vw-golf5-bse',
+                brand: 'Volkswagen',
+                model: 'Golf V / VI',
+                engine: '1.6 MPI (BSE / BSF)',
+                beltCode: '6PK1050',
+                tensionerType: 'Rugós automata feszítő',
+                interval: '90 000 km / 6 év',
+                tools: '16-os villáskulcs + 4 mm rögzítőcsap',
+                steps: [
+                    'Emeld meg a jobb első kereket vagy felülről férj hozzá a generátor környékéhez.',
+                    'A 16-os kulccsal fordítsd el a feszítőt (T), és szükség esetén rögzítsd a csappal.',
+                    'Vedd le a régi szíjat, és ellenőrizd a generátor szabadonfutóját.',
+                    'Helyezd fel az új 6PK1050 szíjat a főtengelyre (CRANK), majd a klímakompresszorra (AC) és generátorra (ALT).',
+                    'Engedd vissza a feszítőgörgőt, majd forgasd át kétszer a főtengelyt a pontos illeszkedésért.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 105, y: 150, r: 20, label: 'CRANK', type: 'crank' },
+                        { x: 225, y: 145, r: 17, label: 'AC', type: 'acc' },
+                        { x: 215, y: 55, r: 15, label: 'ALT', type: 'acc' },
+                        { x: 138, y: 82, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 88,139 L 128,74 L 222,42 L 241,148 Q 230,166 105,171 Z',
+                    arrows: [
+                        { x: 175, y: 58, angle: -18 },
+                        { x: 233, y: 98, angle: 82 },
+                        { x: 165, y: 167, angle: 179 },
+                    ]
+                }
+            },
+            {
+                id: 'opel-astra-z16xep',
+                brand: 'Opel',
+                model: 'Astra G / H',
+                engine: '1.4 / 1.6 Ecotec (Z14XEP / Z16XEP)',
+                beltCode: '5PK1545',
+                tensionerType: 'Rugós automata feszítő',
+                interval: '90 000 – 120 000 km',
+                tools: '15-ös villáskulcs',
+                steps: [
+                    'A légszűrőház kivétele után könnyen hozzáférsz a feszítőgörgőhöz (T).',
+                    '15-ös villáskulccsal feszítsd el a görgőt az óramutató járásával megegyezően.',
+                    'Távolítsd el a régi 5PK1545 szíjat, és ellenőrizd a vízpumpa (WP) kotyogását.',
+                    'Fűzd fel az új szíjat: Főtengely (CRANK) → AC → Vízpumpa (WP) → Generátor (ALT).',
+                    'A feszítőgörgő (T) alá csúsztasd be utoljára, majd óvatosan engedd rá a feszítést.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 92, y: 152, r: 20, label: 'CRANK', type: 'crank' },
+                        { x: 228, y: 148, r: 17, label: 'AC', type: 'acc' },
+                        { x: 230, y: 52, r: 14, label: 'ALT', type: 'acc' },
+                        { x: 145, y: 65, r: 14, label: 'WP', type: 'acc' },
+                        { x: 172, y: 112, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 74,142 L 132,58 L 234,39 L 245,150 Q 230,168 92,172 Z',
+                    arrows: [
+                        { x: 185, y: 48, angle: -12 },
+                        { x: 240, y: 98, angle: 87 },
+                        { x: 162, y: 169, angle: 179 },
+                    ]
+                }
+            },
+            {
+                id: 'ford-focus2-g8da',
+                brand: 'Ford',
+                model: 'Focus Mk2',
+                engine: '1.6 TDCi (G8DA / HHDA)',
+                beltCode: '6PK975',
+                tensionerType: 'Automata rugós feszítő',
+                interval: '100 000 km / 5 év',
+                tools: '15-ös dugókulcs / racsni',
+                steps: [
+                    'Vedd le a jobb első kereket és a belső sárvédő burkolatot a kényelmes hozzáféréshez.',
+                    'A 15-ös dugókulccsal forgasd el a feszítőgörgőt (T) a nyomás oldásához.',
+                    'Húzd le a régi szíjat és ellenőrizd a vezetőgörgő (I) csapágyát.',
+                    'Fűzd fel az új 6PK975 szíjat a főtengelyre (CRANK), klímára (AC) és generátorra (ALT).',
+                    'Engedd vissza a feszítőt, és vizuálisan ellenőrizd, hogy minden borda a helyén fut-e.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 96, y: 148, r: 21, label: 'CRANK', type: 'crank' },
+                        { x: 216, y: 150, r: 17, label: 'AC', type: 'acc' },
+                        { x: 224, y: 55, r: 15, label: 'ALT', type: 'acc' },
+                        { x: 145, y: 95, r: 11, label: 'I', type: 'idler' },
+                        { x: 182, y: 98, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 77,140 L 138,86 L 228,41 L 233,152 Q 216,170 96,170 Z',
+                    arrows: [
+                        { x: 182, y: 64, angle: -26 },
+                        { x: 230, y: 98, angle: 88 },
+                        { x: 158, y: 169, angle: 180 },
+                    ]
+                }
+            },
+            {
+                id: 'skoda-octavia2-bkd',
+                brand: 'Škoda',
+                model: 'Octavia II',
+                engine: '2.0 TDI (BKD)',
+                beltCode: '6PK1053',
+                tensionerType: 'Rugós automata feszítő',
+                interval: '90 000 km / 5 év',
+                tools: '16-os villáskulcs',
+                steps: [
+                    'Oldd felülről a 16-os villáskulccsal a rugós feszítőkart (T).',
+                    'Távolítsd el a használt hosszbordás szíjat.',
+                    'Tisztítsd meg a tárcsák bordáit a lerakódott gumitól vagy portól.',
+                    'Fűzd fel a 6PK1053 szíjat: Főtengely (CRANK) → Klíma (AC) → Generátor (ALT).',
+                    'Utoljára a feszítőgörgő (T) alá csúsztasd be, majd engedd vissza lassan a kart.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 96, y: 152, r: 21, label: 'CRANK', type: 'crank' },
+                        { x: 222, y: 150, r: 17, label: 'AC', type: 'acc' },
+                        { x: 220, y: 54, r: 15, label: 'ALT', type: 'acc' },
+                        { x: 146, y: 102, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 77,144 L 138,94 L 222,39 L 239,150 Q 222,171 96,173 Z',
+                    arrows: [
+                        { x: 180, y: 66, angle: -34 },
+                        { x: 230, y: 98, angle: 82 },
+                        { x: 162, y: 171, angle: 179 },
+                    ]
+                }
+            },
+            {
+                id: 'bmw-e46-m47-m57',
+                brand: 'BMW',
+                model: 'E46 / E39',
+                engine: '2.0d / 3.0d (M47 / M57)',
+                beltCode: '6PK2080',
+                tensionerType: 'Hidraulikus / mechanikus feszítő',
+                interval: '80 000 – 100 000 km',
+                tools: '16-os dugókulcs / T50 Torx',
+                steps: [
+                    'A hűtőventilátor burkolatának eltávolítása után teljes rálátásod lesz a szíjhajtásra.',
+                    'A T50 Torx vagy 16-os kulcs segítségével feszítsd el a fő feszítőgörgőt (T).',
+                    'Vedd le a hosszú 6PK2080 főszíjat (a klímaszíj külön rövid szíj lehet).',
+                    'Fűzd fel a szíjat: CRANK → Vízpumpa (WP) → Generátor (ALT) → Szervó (PS) → Vezetőgörgő (I).',
+                    'Ellenőrizd a főtengely szíjtárcsa rezgéscsillapító gumijának repedezettségét.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 102, y: 158, r: 21, label: 'CRANK', type: 'crank' },
+                        { x: 222, y: 145, r: 15, label: 'PS', type: 'acc' },
+                        { x: 242, y: 58, r: 14, label: 'ALT', type: 'acc' },
+                        { x: 160, y: 48, r: 14, label: 'WP', type: 'acc' },
+                        { x: 96, y: 82, r: 11, label: 'I', type: 'idler' },
+                        { x: 164, y: 112, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 82,150 L 85,82 L 154,36 L 246,45 L 236,148 Q 222,164 102,179 Z',
+                    arrows: [
+                        { x: 202, y: 41, angle: 5 },
+                        { x: 241, y: 98, angle: 96 },
+                        { x: 165, y: 168, angle: 173 },
+                    ]
+                }
+            },
+            {
+                id: 'renault-megane2-k9k',
+                brand: 'Renault',
+                model: 'Megane II / Scenic',
+                engine: '1.5 dCi (K9K)',
+                beltCode: '6PK1200',
+                tensionerType: 'Automata rugós feszítő',
+                interval: '90 000 km / 5 év',
+                tools: '13-as / 16-os villáskulcs',
+                steps: [
+                    'Távolítsd el a jobb első kereket és a dobbetétet.',
+                    'Oldd a feszítőgörgő (T) rögzítését vagy feszítsd el a kart 16-os kulccsal.',
+                    'Vedd le a régi szíjat, és ellenőrizd a vízpumpa szivárgását.',
+                    'Helyezd fel az új 6PK1200 szíjat: CRANK → AC → ALT → I → T.',
+                    'Engedd vissza a feszítőt és indítás után ellenőrizd a csendes futást.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 98, y: 152, r: 20, label: 'CRANK', type: 'crank' },
+                        { x: 222, y: 150, r: 16, label: 'AC', type: 'acc' },
+                        { x: 220, y: 55, r: 14, label: 'ALT', type: 'acc' },
+                        { x: 148, y: 65, r: 11, label: 'I', type: 'idler' },
+                        { x: 152, y: 115, r: 12, label: 'T', type: 'tensioner' },
+                    ],
+                    path: 'M 79,144 L 140,56 L 226,42 L 237,150 Q 222,167 98,172 Z',
+                    arrows: [
+                        { x: 185, y: 49, angle: -10 },
+                        { x: 232, y: 98, angle: 85 },
+                        { x: 162, y: 170, angle: 179 },
+                    ]
+                }
+            },
+            {
+                id: 'suzuki-swift3-m13a',
+                brand: 'Suzuki',
+                model: 'Swift III',
+                engine: '1.3 (M13A)',
+                beltCode: '4PK835',
+                tensionerType: 'Manuális (generátor csavarral feszíthető)',
+                interval: '60 000 – 80 000 km',
+                tools: '12-es és 14-es villáskulcs',
+                steps: [
+                    'Lazítsd meg a generátor (ALT) felső rögzítőcsavarját és alsó forgáspontját (12/14 mm).',
+                    'Billentsd a generátort a motorblokk felé a szíj lazításához.',
+                    'Vedd le a régi 4PK835 szíjat, és ellenőrizd a vízpumpa (WP) tárcsáját.',
+                    'Fűzd fel az új szíjat: Főtengely (CRANK) → Vízpumpa (WP) → Generátor (ALT).',
+                    'Feszítsd meg a generátort úgy, hogy a szíj leghosszabb szakaszán ~8–10 mm-t engedjen benyomáskor, majd húzd meg a csavarokat.'
+                ],
+                svgConfig: {
+                    pulleys: [
+                        { x: 108, y: 150, r: 21, label: 'CRANK', type: 'crank' },
+                        { x: 168, y: 78, r: 15, label: 'WP', type: 'acc' },
+                        { x: 232, y: 112, r: 14, label: 'ALT', type: 'acc' },
+                    ],
+                    path: 'M 90,140 L 158,66 L 240,101 Q 245,126 108,171 Z',
+                    arrows: [
+                        { x: 124, y: 102, angle: -50 },
+                        { x: 205, y: 85, angle: 30 },
+                        { x: 175, y: 146, angle: 162 },
+                    ]
+                }
+            }
+        ];
+
+        // --- ÁLLAPOT ---
+        let customBelts = JSON.parse(localStorage.getItem('szij_katalogus_sajat') || '[]');
+        let favorites = JSON.parse(localStorage.getItem('szij_katalogus_kedvencek') || '[]');
+        let showFavoritesOnly = false;
+        let currentModalId = null;
+        let currentZoom = 1;
+        let uploadedBase64 = '';
+
+        // --- DOM ---
+        const catalogGrid = document.getElementById('catalogGrid');
+        const emptyState = document.getElementById('emptyState');
+        const resultCount = document.getElementById('resultCount');
+        const searchInput = document.getElementById('searchInput');
+        const clearSearchBtn = document.getElementById('clearSearchBtn');
+        const brandSelect = document.getElementById('brandSelect');
+        const modelSelect = document.getElementById('modelSelect');
+        const engineSelect = document.getElementById('engineSelect');
+        const resetFiltersBtn = document.getElementById('resetFiltersBtn');
+        const emptyResetBtn = document.getElementById('emptyResetBtn');
+        const favoritesFilterBtn = document.getElementById('favoritesFilterBtn');
+        const favCountBadge = document.getElementById('favCountBadge');
+        const favFilterIcon = document.getElementById('favFilterIcon');
+
+        // Detail Modal DOM
+        const detailModal = document.getElementById('detailModal');
+        const detailBackdrop = document.getElementById('detailBackdrop');
+        const closeDetailBtn = document.getElementById('closeDetailBtn');
+        const modalDiagramStage = document.getElementById('modalDiagramStage');
+        const modalFavBtn = document.getElementById('modalFavBtn');
+        const modalFavText = document.getElementById('modalFavText');
+        const modalDeleteCustomBtn = document.getElementById('modalDeleteCustomBtn');
+        const zoomLevelText = document.getElementById('zoomLevelText');
+
+        // Add Modal DOM
+        const addModal = document.getElementById('addModal');
+        const addBackdrop = document.getElementById('addBackdrop');
+        const openAddModalBtn = document.getElementById('openAddModalBtn');
+        const closeAddBtn = document.getElementById('closeAddBtn');
+        const cancelAddBtn = document.getElementById('cancelAddBtn');
+        const addBeltForm = document.getElementById('addBeltForm');
+        const newImageFile = document.getElementById('newImageFile');
+        const uploadFileName = document.getElementById('uploadFileName');
+        const imagePreviewWrap = document.getElementById('imagePreviewWrap');
+        const imagePreview = document.getElementById('imagePreview');
+
+        // Toast
+        const toast = document.getElementById('toast');
+        const toastText = document.getElementById('toastText');
+        let toastTimer = null;
+
+        function getAllBelts() {
+            return [...DEFAULT_BELTS, ...customBelts];
+        }
+
+        function showToast(message) {
+            toastText.textContent = message;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            clearTimeout(toastTimer);
+            toastTimer = setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2600);
+        }
+
+        // --- EGYMÁSRA ÉPÜLŐ SZŰRŐK ---
+        function populateBrandSelect() {
+            const all = getAllBelts();
+            const brands = [...new Set(all.map(b => b.brand))].sort((a, b) => a.localeCompare(b, 'hu'));
+            const prev = brandSelect.value;
+            brandSelect.innerHTML = `<option value="">Összes márka</option>` + brands.map(b => `<option value="${b}">${b}</option>`).join('');
+            if (brands.includes(prev)) brandSelect.value = prev;
+        }
+
+        function populateModelSelect() {
+            const all = getAllBelts();
+            const selectedBrand = brandSelect.value;
+            const models = [...new Set(
+                all.filter(b => !selectedBrand || b.brand === selectedBrand).map(b => b.model)
+            )].sort((a, b) => a.localeCompare(b, 'hu'));
+
+            const prev = modelSelect.value;
+            modelSelect.innerHTML = `<option value="">Összes modell</option>` + models.map(m => `<option value="${m}">${m}</option>`).join('');
+            if (models.includes(prev)) modelSelect.value = prev;
+        }
+
+        function populateEngineSelect() {
+            const all = getAllBelts();
+            const selectedBrand = brandSelect.value;
+            const selectedModel = modelSelect.value;
+            const engines = [...new Set(
+                all.filter(b => (!selectedBrand || b.brand === selectedBrand) && (!selectedModel || b.model === selectedModel)).map(b => b.engine)
+            )].sort((a, b) => a.localeCompare(b, 'hu'));
+
+            const prev = engineSelect.value;
+            engineSelect.innerHTML = `<option value="">Összes motorkód</option>` + engines.map(e => `<option value="${e}">${e}</option>`).join('');
+            if (engines.includes(prev)) engineSelect.value = prev;
+        }
+
+        function updateFavHeaderUI() {
+            favCountBadge.textContent = favorites.length;
+            if (showFavoritesOnly) {
+                favoritesFilterBtn.classList.add('border-amberacc', 'bg-amberacc/10', 'text-amberacc');
+                favCountBadge.classList.add('bg-amberacc', 'text-slate-950');
+                favCountBadge.classList.remove('bg-slate-800', 'text-slate-300');
+                favFilterIcon.setAttribute('fill', 'currentColor');
+            } else {
+                favoritesFilterBtn.classList.remove('border-amberacc', 'bg-amberacc/10', 'text-amberacc');
+                favCountBadge.classList.remove('bg-amberacc', 'text-slate-950');
+                favCountBadge.classList.add('bg-slate-800', 'text-slate-300');
+                favFilterIcon.setAttribute('fill', 'none');
+            }
+        }
+
+        function toggleFavorite(id, event) {
+            if (event) event.stopPropagation();
+            const item = getAllBelts().find(b => b.id === id);
+            if (!item) return;
+
+            const idx = favorites.indexOf(id);
+            if (idx > -1) {
+                favorites.splice(idx, 1);
+                showToast(`Eltávolítva a kedvencekből: ${item.brand} ${item.model}`);
+            } else {
+                favorites.push(id);
+                showToast(`Mentve a kedvencek közé: ${item.brand} ${item.model}`);
+            }
+            localStorage.setItem('szij_katalogus_kedvencek', JSON.stringify(favorites));
+            updateFavHeaderUI();
+            renderCatalog();
+            if (currentModalId === id) updateModalFavButton(id);
+        }
+
+        function updateModalFavButton(id) {
+            const isFav = favorites.includes(id);
+            if (isFav) {
+                modalFavBtn.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm border border-amberacc bg-amberacc/15 text-amberacc hover:bg-amberacc/25 transition-all';
+                modalFavText.textContent = 'Kedvencek között';
+                modalFavBtn.querySelector('svg, i')?.setAttribute('fill', 'currentColor');
+            } else {
+                modalFavBtn.className = 'flex-1 sm:flex-none flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl font-semibold text-sm border border-amberacc bg-amberacc hover:bg-amber-400 text-slate-950 transition-all';
+                modalFavText.textContent = 'Mentés kedvencnek';
+                modalFavBtn.querySelector('svg, i')?.setAttribute('fill', 'none');
+            }
+        }
+
+        // --- KATALÓGUS RENDERELÉS ---
+        function renderCatalog() {
+            const q = searchInput.value.trim().toLowerCase();
+            const selBrand = brandSelect.value;
+            const selModel = modelSelect.value;
+            const selEngine = engineSelect.value;
+
+            const filtered = getAllBelts().filter(item => {
+                if (showFavoritesOnly && !favorites.includes(item.id)) return false;
+                if (selBrand && item.brand !== selBrand) return false;
+                if (selModel && item.model !== selModel) return false;
+                if (selEngine && item.engine !== selEngine) return false;
+                if (q) {
+                    const hay = `${item.brand} ${item.model} ${item.engine} ${item.beltCode}`.toLowerCase();
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            resultCount.textContent = filtered.length;
+
+            if (filtered.length === 0) {
+                catalogGrid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                emptyState.classList.add('flex');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            emptyState.classList.remove('flex');
+
+            catalogGrid.innerHTML = filtered.map(item => {
+                const isFav = favorites.includes(item.id);
+                const previewHtml = item.customImage
+                    ? `<img src="${item.customImage}" alt="${item.brand} ${item.model}" class="w-full h-40 object-contain p-2">`
+                    : generateBeltSVG(item.svgConfig, false);
+
+                return `
+                    <article 
+                        onclick="openDetailModal('${item.id}')"
+                        class="belt-card group flex flex-col justify-between rounded-2xl bg-surface border border-slate-700/80 hover:border-steel/60 overflow-hidden cursor-pointer"
+                    >
+                        <!-- Felső ábra nézet -->
+                        <div class="relative blueprint-bg border-b border-slate-700/70 p-2 flex items-center justify-center">
+                            ${previewHtml}
+                            <button 
+                                onclick="toggleFavorite('${item.id}', event)"
+                                title="${isFav ? 'Eltávolítás a kedvencekből' : 'Mentés a kedvencek közé'}"
+                                class="absolute top-2.5 right-2.5 p-2 rounded-lg border backdrop-blur-md transition-colors ${isFav 
+                                    ? 'bg-amberacc/20 border-amberacc/50 text-amberacc' 
+                                    : 'bg-canvas/70 border-slate-700/70 text-slate-400 hover:text-amberacc hover:border-amberacc/50'}"
+                            >
+                                <i data-lucide="bookmark" class="w-4 h-4" ${isFav ? 'fill="currentColor"' : ''}></i>
+                            </button>
+                            ${item.isCustom ? `
+                                <span class="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-md text-[10px] font-mono font-semibold bg-emerald-500/20 text-emerald-300 border border-emerald-500/40">
+                                    SAJÁT
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <!-- Kártya adatok -->
+                        <div class="p-4 flex-1 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-center justify-between gap-2 mb-1.5">
+                                    <span class="text-xs font-semibold text-steel">${item.brand}</span>
+                                    <span class="font-mono text-xs font-bold text-amberacc bg-amberacc/10 border border-amberacc/30 px-2 py-0.5 rounded-md">
+                                        ${item.beltCode}
+                                    </span>
+                                </div>
+                                <h2 class="text-base font-bold text-white group-hover:text-steel transition-colors leading-snug">
+                                    ${item.model}
+                                </h2>
+                                <p class="text-xs font-mono text-slate-400 mt-1">
+                                    ${item.engine}
+                                </p>
+                            </div>
+
+                            <div class="mt-4 pt-3 border-t border-slate-700/60 flex items-center justify-between text-xs">
+                                <span class="text-slate-400 truncate pr-2">${item.tensionerType}</span>
+                                <span class="inline-flex items-center gap-1 font-semibold text-steel shrink-0">
+                                    Ábra
+                                    <i data-lucide="maximize-2" class="w-3.5 h-3.5"></i>
+                                </span>
+                            </div>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            lucide.createIcons();
+        }
+
+        // --- RÉSZLETES MODAL ---
+        function setZoom(val) {
+            currentZoom = Math.min(2.2, Math.max(0.7, val));
+            modalDiagramStage.style.transform = `scale(${currentZoom})`;
+            zoomLevelText.textContent = `${Math.round(currentZoom * 100)}%`;
+        }
+
+        function openDetailModal(id) {
+            const item = getAllBelts().find(b => b.id === id);
+            if (!item) return;
+
+            currentModalId = id;
+            setZoom(1);
+
+            document.getElementById('modalBrandBadge').textContent = item.brand;
+            document.getElementById('modalBeltBadge').textContent = `Szíj: ${item.beltCode}`;
+            document.getElementById('modalCustomBadge').classList.toggle('hidden', !item.isCustom);
+            document.getElementById('modalTitle').textContent = `${item.brand} ${item.model}`;
+            document.getElementById('modalEngine').textContent = `Motor: ${item.engine}`;
+
+            modalDiagramStage.innerHTML = item.customImage
+                ? `<img src="${item.customImage}" alt="${item.brand} ${item.model}" class="max-h-[360px] w-auto rounded-xl object-contain">`
+                : generateBeltSVG(item.svgConfig, true);
+
+            const specs = [
+                { label: 'Szíj méret / kód', val: item.beltCode, icon: 'ruler' },
+                { label: 'Feszítő típusa', val: item.tensionerType || 'Gyári alap', icon: 'cog' },
+                { label: 'Csereperiódus', val: item.interval || '90 000 km / 5 év', icon: 'clock' },
+                { label: 'Szerszámigény', val: item.tools || 'Alap kulcskészlet', icon: 'wrench' },
+            ];
+
+            document.getElementById('modalSpecsGrid').innerHTML = specs.map(s => `
+                <div class="p-3 rounded-xl bg-canvas/80 border border-slate-700/70">
+                    <span class="text-[11px] text-slate-400 flex items-center gap-1.5 mb-1">
+                        <i data-lucide="${s.icon}" class="w-3 h-3 text-steel"></i> ${s.label}
+                    </span>
+                    <span class="text-xs sm:text-sm font-mono font-semibold text-white">${s.val}</span>
+                </div>
+            `).join('');
+
+            const stepsArray = item.steps && item.steps.length ? item.steps : ['Ellenőrizd a görgők állapotát és fűzd fel a szíjat a mellékelt ábra alapján.'];
+            document.getElementById('modalStepsList').innerHTML = stepsArray.map((st, idx) => `
+                <li class="flex items-start gap-3 p-3 rounded-xl bg-canvas/70 border border-slate-700/60 text-sm text-slate-200">
+                    <span class="w-6 h-6 rounded-lg bg-amberacc/15 border border-amberacc/40 text-amberacc font-mono text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">${idx + 1}</span>
+                    <span>${st}</span>
+                </li>
+            `).join('');
+
+            modalDeleteCustomBtn.classList.toggle('hidden', !item.isCustom);
+            updateModalFavButton(id);
+
+            detailModal.classList.remove('hidden');
+            detailModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeDetailModal() {
+            detailModal.classList.add('hidden');
+            detailModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            currentModalId = null;
+        }
+
+        function deleteCurrentCustomBelt() {
+            if (!currentModalId) return;
+            customBelts = customBelts.filter(b => b.id !== currentModalId);
+            favorites = favorites.filter(fid => fid !== currentModalId);
+            localStorage.setItem('szij_katalogus_sajat', JSON.stringify(customBelts));
+            localStorage.setItem('szij_katalogus_kedvencek', JSON.stringify(favorites));
+            closeDetailModal();
+            populateBrandSelect();
+            populateModelSelect();
+            populateEngineSelect();
+            updateFavHeaderUI();
+            renderCatalog();
+            showToast('Saját szíjrajz törölve');
+        }
+
+        // --- ÚJ SZÍJRAJZ MODAL ---
+        function openAddModal() {
+            addModal.classList.remove('hidden');
+            addModal.classList.add('flex');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeAddModal() {
+            addModal.classList.add('hidden');
+            addModal.classList.remove('flex');
+            document.body.style.overflow = '';
+            addBeltForm.reset();
+            uploadedBase64 = '';
+            uploadFileName.textContent = 'Kattints a kép kiválasztásához';
+            imagePreviewWrap.classList.add('hidden');
+        }
+
+        newImageFile.addEventListener('change', (e) => {
+            const file = e.target.files[0];
+            if (!file) return;
+            uploadFileName.textContent = file.name;
+            const reader = new FileReader();
+            reader.onload = (ev) => {
+                uploadedBase64 = ev.target.result;
+                imagePreview.src = uploadedBase64;
+                imagePreviewWrap.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        });
+
+        addBeltForm.addEventListener('submit', (e) => {
+            e.preventDefault();
+            const rawSteps = document.getElementById('newSteps').value
+                .split('\n')
+                .map(s => s.replace(/^\d+[\.\)]\s*/, '').trim())
+                .filter(Boolean);
+
+            const newEntry = {
+                id: 'custom-' + Date.now(),
+                brand: document.getElementById('newBrand').value.trim(),
+                model: document.getElementById('newModel').value.trim(),
+                engine: document.getElementById('newEngine').value.trim(),
+                beltCode: document.getElementById('newBeltCode').value.trim().toUpperCase(),
+                tensionerType: document.getElementById('newTensioner').value.trim() || 'Rugós automata feszítő',
+                interval: '90 000 km / 5 év',
+                tools: document.getElementById('newTools').value.trim() || 'Alap szerszámkészlet',
+                steps: rawSteps.length ? rawSteps : ['Fűzd fel a szíjat a feltöltött ábra szerint és ellenőrizd a feszességet.'],
+                isCustom: true,
+                customImage: uploadedBase64 || null,
+                svgConfig: DEFAULT_BELTS[0].svgConfig
+            };
+
+            customBelts.push(newEntry);
+            try {
+                localStorage.setItem('szij_katalogus_sajat', JSON.stringify(customBelts));
+            } catch (err) {
+                showToast('Figyelem: A kép túl nagy a böngésző tárhelyéhez!');
+                customBelts.pop();
+                return;
+            }
+
+            closeAddModal();
+            populateBrandSelect();
+            populateModelSelect();
+            populateEngineSelect();
+            renderCatalog();
+            showToast(`Hozzáadva: ${newEntry.brand} ${newEntry.model}`);
+        });
+
+        // --- ESEMÉNYKEZELŐK ---
+        searchInput.addEventListener('input', () => {
+            clearSearchBtn.classList.toggle('hidden', !searchInput.value);
+            renderCatalog();
+        });
+
+        clearSearchBtn.addEventListener('click', () => {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            searchInput.focus();
+            renderCatalog();
+        });
+
+        brandSelect.addEventListener('change', () => {
+            modelSelect.value = '';
+            engineSelect.value = '';
+            populateModelSelect();
+            populateEngineSelect();
+            renderCatalog();
+        });
+
+        modelSelect.addEventListener('change', () => {
+            engineSelect.value = '';
+            populateEngineSelect();
+            renderCatalog();
+        });
+
+        engineSelect.addEventListener('change', renderCatalog);
+
+        function resetAllFilters() {
+            searchInput.value = '';
+            clearSearchBtn.classList.add('hidden');
+            brandSelect.value = '';
+            modelSelect.value = '';
+            engineSelect.value = '';
+            showFavoritesOnly = false;
+            populateBrandSelect();
+            populateModelSelect();
+            populateEngineSelect();
+            updateFavHeaderUI();
+            renderCatalog();
+        }
+
+        resetFiltersBtn.addEventListener('click', resetAllFilters);
+        emptyResetBtn.addEventListener('click', resetAllFilters);
+
+        favoritesFilterBtn.addEventListener('click', () => {
+            showFavoritesOnly = !showFavoritesOnly;
+            updateFavHeaderUI();
+            renderCatalog();
+        });
+
+        // Modal gombok
+        closeDetailBtn.addEventListener('click', closeDetailModal);
+        detailBackdrop.addEventListener('click', closeDetailModal);
+        modalFavBtn.addEventListener('click', () => { if (currentModalId) toggleFavorite(currentModalId); });
+        modalDeleteCustomBtn.addEventListener('click', deleteCurrentCustomBelt);
+        document.getElementById('modalPrintBtn').addEventListener('click', () => window.print());
+        document.getElementById('modalPrintFooterBtn').addEventListener('click', () => window.print());
+        document.getElementById('zoomInBtn').addEventListener('click', () => setZoom(currentZoom + 0.2));
+        document.getElementById('zoomOutBtn').addEventListener('click', () => setZoom(currentZoom - 0.2));
+        document.getElementById('zoomResetBtn').addEventListener('click', () => setZoom(1));
+
+        openAddModalBtn.addEventListener('click', openAddModal);
+        closeAddBtn.addEventListener('click', closeAddModal);
+        cancelAddBtn.addEventListener('click', closeAddModal);
+        addBackdrop.addEventListener('click', closeAddModal);
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                if (!detailModal.classList.contains('hidden')) closeDetailModal();
+                if (!addModal.classList.contains('hidden')) closeAddModal();
+            }
+        });
+
+        // Indítás
+        window.onload = () => {
+            populateBrandSelect();
+            populateModelSelect();
+            populateEngineSelect();
+            updateFavHeaderUI();
+            renderCatalog();
+        };
+    </script>
+</body>
+</html>
